@@ -3,8 +3,8 @@ import { STEP_GUIDE_FIELDS } from '../data/stepGuideData';
 import stepGuideRaw from '../data/stepGuideData.tsx?raw';
 
 describe('再現性ステップ解法まとめデータ', () => {
-  it('ID重複がなく、各分野に参照資料とステップが存在する', () => {
-    expect(STEP_GUIDE_FIELDS.length).toBeGreaterThan(0);
+  it('準備中（空配列）または有効な分野一覧で、ID重複がなく参照資料とステップが存在する', () => {
+    expect(Array.isArray(STEP_GUIDE_FIELDS)).toBe(true);
     const ids = new Set<string>();
     for (const field of STEP_GUIDE_FIELDS) {
       expect(ids.has(field.id)).toBe(false);

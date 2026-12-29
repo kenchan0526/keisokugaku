@@ -19,6 +19,29 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-29',
+    title: '計測学バージョンの初期構成（準備中表示）と専用アイコンを作成',
+    changes: [
+      {
+        category: 'feature',
+        text: 'サイト設定・メタ情報・PWA マニフェスト・README を「計測学 ステップ解法＆試験対策問題集」へ移行（storagePrefix: keisokugaku_2026）',
+      },
+      {
+        category: 'feature',
+        text: '共通プレースホルダー PreparationNotice を追加し、第1章・第2章・公式シート・再現性ステップ解法・頻出表を「準備中」表示へ刷新（テンプレート／機械設計2由来のサンプルデータを除去）',
+      },
+      {
+        category: 'feature',
+        text: '計測学専用アイコン（ダイヤルゲージ＋ガウス誤差分布カーブ、計測 / METROLOGY）の SVG・PNG 4種（icon.svg, pwa-512x512.png, pwa-192x192.png, apple-touch-icon.png）を新規生成',
+      },
+      {
+        category: 'improve',
+        text: '検索候補・空状態文言・サイドバー／ドロワー目次および自動テストを準備中構成へ同期',
+      },
+    ],
+  },
+  {
     version: '1.0.2',
     date: '2026-12-29',
     title: 'GitHubテンプレート運用マニュアルPDFを追加',

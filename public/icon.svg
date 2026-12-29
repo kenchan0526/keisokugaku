@@ -1,14 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#243b53" />
-      <stop offset="100%" stop-color="#102a43" />
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="100%" stop-color="#0f2537" />
+    </linearGradient>
+    <linearGradient id="gaugeArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="gaussFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03" />
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
-  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#bcccdc" stroke-width="6" stroke-opacity="0.35" />
-  <circle cx="256" cy="200" r="80" fill="none" stroke="#60a5fa" stroke-width="14" stroke-opacity="0.28" />
-  <circle cx="256" cy="200" r="44" fill="none" stroke="#93c5fd" stroke-width="8" stroke-opacity="0.28" />
-  <text x="256" y="305" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="132" fill="#ffffff" letter-spacing="-3">STUDY</text>
-  <text x="256" y="395" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="44" fill="#93c5fd" letter-spacing="4">試験対策</text>
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#94a3b8" stroke-width="5" stroke-opacity="0.32" />
+
+  <!-- 計測学モチーフ：精密ダイヤルゲージ＋ガウス誤差分布カーブ -->
+  <g transform="translate(0, 8)">
+    <!-- ベース軸 -->
+    <line x1="92" y1="224" x2="420" y2="224" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55" />
+
+    <!-- ガウス分布曲線（誤差・不確かさ） -->
+    <path d="M 104 222 C 154 222, 178 214, 206 168 C 228 132, 240 108, 256 108 C 272 108, 284 132, 306 168 C 334 214, 358 222, 408 222 Z" fill="url(#gaussFill)" />
+    <path d="M 104 222 C 154 222, 178 214, 206 168 C 228 132, 240 108, 256 108 C 272 108, 284 132, 306 168 C 334 214, 358 222, 408 222" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.9" />
+
+    <!-- 中心基準線 -->
+    <line x1="256" y1="90" x2="256" y2="224" stroke="#34d399" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="0.7" />
+
+    <!-- ダイヤルゲージ円弧 -->
+    <path d="M 134 202 A 124 124 0 0 1 378 202" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" stroke-opacity="0.18" />
+    <path d="M 134 202 A 124 124 0 0 1 378 202" fill="none" stroke="url(#gaugeArc)" stroke-width="8" stroke-linecap="round" />
+
+    <!-- 目盛り -->
+    <line x1="158" y1="155" x2="173" y2="165" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+    <line x1="196" y1="112" x2="207" y2="127" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+    <line x1="256" y1="84" x2="256" y2="103" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+    <line x1="316" y1="112" x2="305" y2="127" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+    <line x1="354" y1="155" x2="339" y2="165" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+
+    <!-- 指針 -->
+    <line x1="256" y1="212" x2="300" y2="132" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" />
+    <circle cx="256" cy="212" r="14" fill="#0f2537" stroke="#fbbf24" stroke-width="6" />
+    <circle cx="256" cy="212" r="5" fill="#ffffff" />
+  </g>
+
+  <text x="256" y="346" text-anchor="middle" font-family="'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-weight="900" font-size="112" fill="#ffffff" letter-spacing="4">計測</text>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="34" fill="#7dd3fc" letter-spacing="4">METROLOGY</text>
 </svg>

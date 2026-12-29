@@ -30,11 +30,13 @@ import {
   parseReferenceTablesPrintParams,
 } from '../../utils/printHelper';
 
+import { PreparationNotice } from './PreparationNotice';
+
 export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['条件A', '条件B', 'MPa', 'S45C', 'SUS304'];
+const QUICK_SEARCH_CHIPS = ['SI単位', '誤差', '分布表', 'センサ'];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -61,7 +63,7 @@ function renderHighlightedText(text: string, query: string): React.ReactNode {
 }
 
 /**
- * 頻出表タブ（教科書第2版 第5・6章 ＆ 講義資料 全主要数表・検索・A4印刷対応）
+ * 頻出表タブ（計測学 講義資料・教科書 主要数表・検索・A4印刷対応）
  */
 const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
   onBackToStudy,
@@ -303,8 +305,11 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
     [filteredResults]
   );
 
-  const selectedCategoryLabel =
-    selectedCategory === 'all'
+  const isPreparing = REFERENCE_TABLES.length === 0;
+
+  const selectedCategoryLabel = isPreparing
+    ? '現在準備中'
+    : selectedCategory === 'all'
       ? `全${REFERENCE_TABLES.length}数表（${REFERENCE_TABLE_CATEGORIES.length}カテゴリ）`
       : (categoryMetaMap.get(selectedCategory)?.label ?? '');
 
@@ -343,7 +348,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <span>問題集に戻る</span>
         </button>
         <span className="text-xs font-semibold text-slate-500">
-          教科書・講義資料 主要数表テンプレート
+          計測学 講義資料・教科書 主要数表
         </span>
       </div>
 
@@ -358,7 +363,9 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/20 border border-sky-200/35 text-sky-100">
               <Table2 className="w-3.5 h-3.5" />
-              REFERENCE TABLES ／ 全{REFERENCE_TABLES.length}数表
+              {isPreparing
+                ? 'REFERENCE TABLES ／ 準備中'
+                : `REFERENCE TABLES ／ 全${REFERENCE_TABLES.length}数表`}
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
               頻出表（主要数表・検索・A4印刷）
@@ -492,8 +499,23 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
         )}
       </section>
 
-      {/* カテゴリ切替タブ（印刷非表示） */}
-      <nav
+      {isPreparing ? (
+        <PreparationNotice
+          id="ref-tables-preparation"
+          title="頻出表・主要数表集（準備中）"
+          description="現在、講義資料・数表データが未登録のため、各種表・係数一覧は準備中です。資料配置後に検索・ハイライト・スマホ先頭列固定・A4印刷（複数ページ見出し繰り返し）対応の主要数表として順次収録します。"
+          plannedItems={[
+            'SI単位・接頭辞・物理定数の換算表',
+            '誤差評価・統計分布・信頼区間関連の数表',
+            '計測器・センサ特性の比較表',
+            '講義配布資料の頻出係数・基準値一覧',
+          ]}
+          accentColor="sky"
+        />
+      ) : (
+        <>
+          {/* カテゴリ切替タブ（印刷非表示） */}
+          <nav
         aria-label="頻出表 カテゴリ切替"
         className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center gap-2"
       >
@@ -537,7 +559,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・条件・型番を検索（例：条件A, MPa, S45C）"
+              placeholder="キーワード・記号・数表名を検索（資料追加後に利用可能）"
               aria-label="頻出表クイック検索"
               className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
             />
@@ -750,6 +772,8 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
             );
           })}
         </div>
+      )}
+        </>
       )}
     </div>
   );

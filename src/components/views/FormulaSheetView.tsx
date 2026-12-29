@@ -22,7 +22,7 @@ import {
   isIosStandalonePwa,
   parseFormulaPrintParams,
 } from '../../utils/printHelper';
-import { MathTex } from '../common/MathTex';
+import { PreparationNotice } from '../common/PreparationNotice';
 
 export interface FormulaSheetViewProps {
   onSelectChapter: (chapterId: ChapterId) => void;
@@ -255,7 +255,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
               全章横断 主要公式・基準値シート
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              そのままA4で印刷／PDF保存すると、章ごとにページが分かれて見やすく出力できます。実科目の公式カードをここに差し込んでください。
+              講義資料の反映後、計測学の全単元から主要公式・記号定義・単位系を A4 印刷対応で一覧収録します。
             </p>
           </div>
 
@@ -371,76 +371,29 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
         )}
       </section>
 
-      {/* 第1章サンプル公式 */}
-      <section
-        id="formulas-ch1"
-        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
-      >
-        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy-800 pb-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-bold">
-              第1章
-            </span>
-            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              計算・設計問題（サンプル公式）
-            </h3>
-          </div>
+      {/* 準備中案内 */}
+      <PreparationNotice
+        id="formulas-preparation"
+        title="計測学 主要公式・基準値シート（準備中）"
+        description="現在、講義資料の投入待ちのため公式・係数・基準値は未収録です。資料反映後に章別・分野別セクションへ整理し、章ごと改ページ対応の A4 公式シートとして公開します。"
+        plannedItems={[
+          'SI単位・基本物理量・単位換算',
+          '測定誤差・伝播則・不確かさ評価',
+          '計測器特性・変換器・信号処理の公式',
+          '講義・教授指定の記号定義と丸め規則',
+        ]}
+        accentColor="teal"
+        footerAction={
           <button
             type="button"
             onClick={() => onSelectChapter('ch1')}
-            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-900 transition-colors cursor-pointer"
           >
-            第1章を開く
+            <span>第1章（演習・計算）を確認する</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
-        </div>
-
-        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">1. 垂直応力</div>
-            <MathTex tex="\sigma = \frac{F}{A}\,\text{[MPa]}" display />
-            <p className="text-xs text-slate-600">
-              単位例：<MathTex tex="F\,\text{[N]},\; A\,\text{[mm}^2\text{]}" />
-            </p>
-          </div>
-          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">2. 安全率を掛けた設計応力</div>
-            <MathTex tex="\sigma_d = S \times \sigma" display />
-            <p className="text-xs text-slate-600">
-              講義指定の安全率 <MathTex tex="S" /> を優先して代入。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 第2章サンプル公式 */}
-      <section
-        id="formulas-ch2"
-        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
-      >
-        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-purple-700 pb-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-purple-700 text-white text-xs font-bold">
-              第2章
-            </span>
-            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              単位換算・基準値（サンプル）
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => onSelectChapter('ch2')}
-            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline cursor-pointer"
-          >
-            第2章を開く
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700">
-          <MathTex tex="1\,\text{MPa} = 10^6\,\text{Pa} = 1\,\text{N/mm}^2,\qquad 1\,\text{kN} = 10^3\,\text{N}" display />
-        </div>
-      </section>
+        }
+      />
     </div>
   );
 };
